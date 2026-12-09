@@ -116,7 +116,12 @@ export class ScrcpyServer {
         if (Array.isArray(list) && list.length) {
             return list;
         }
-        await this.copyServer(device);
+        const transfer = await this.copyServer(device);
+        // wait until the jar is fully on the device before starting it
+        await new Promise<void>((resolve, reject) => {
+            transfer.on('end', () => resolve());
+            transfer.on('error', reject);
+        });
 
         const params: WaitForPidParams = { tryCounter: 0, processExited: false, lookPidFile: true };
         const runPromise = device.runShellCommandAdb(RUN_COMMAND);
