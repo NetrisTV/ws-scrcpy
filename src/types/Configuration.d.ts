@@ -28,6 +28,7 @@ export type ExtendedServerOption = https.ServerOptions & {
 export interface ServerItem {
     secure: boolean;
     port: number;
+    host?: string;
     options?: ExtendedServerOption;
     redirectToSecure?:
         | {

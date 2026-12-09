@@ -69,6 +69,9 @@ export class Config {
             port,
             redirectToSecure,
         };
+        if (typeof config.host === 'string' && config.host) {
+            serverItem.host = config.host;
+        }
         if (typeof options !== 'undefined') {
             serverItem.options = options;
         }
