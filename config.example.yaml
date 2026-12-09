@@ -10,6 +10,8 @@ runApplTracker: false;
 server:
   - secure: false
     port: 8000
+    ## optional: listen only on this address (default: all interfaces)
+    # host: 127.0.0.1
     redirectToSecure:
       port: 8443
       host: first-mobile-stand.example.com
